@@ -1,0 +1,81 @@
+Finger Count AI Project
+
+This is a real-time finger counting and wrist state detection AI built using Python, OpenCV, and MediaPipe. It uses your laptop's webcam to detect up to two hands (left and right), count the number of raised fingers on each, and determine if each hand's wrist is "Open" (fingers extended) or "Closed" (fist-like). The detection runs in real-time and displays the results overlaid on the video feed.
+
+Features
+
+- Detects and distinguishes between left and right hands.
+- Counts raised fingers (0-5) for each hand.
+- Detects wrist state ("Open" or "Closed") based on finger positions relative to the wrist.
+- Mirror-flipped video for a natural user experience.
+- Simple heuristic-based detection (distance and position checks on hand landmarks).
+
+Prerequisites
+
+- Python 3.10+ (tested with 3.10.11).
+- A webcam (built-in laptop camera works fine).
+- Windows, macOS, or Linux (with compatible hardware for MediaPipe).
+
+Installation
+
+1. Clone or download this project to your local machine.
+2. Open the project folder in VS Code.
+3. Create and activate a virtual environment:
+
+   python -m venv venv
+
+   - Windows: `venv\Scripts\activate`
+   - macOS/Linux: `source venv/bin/activate`
+
+4. Install dependencies from `requirements.txt`:
+
+   pip install -r requirements.txt
+
+Usage
+
+1. Ensure your virtual environment is activated.
+2. Run the script:
+
+   python finger_count.py
+
+3. A window will open showing your webcam feed.
+   - Hold up one or both hands (palms facing the camera).
+   - Raise/lower fingers to see the count update.
+   - Open your hand flat or close into a fist to toggle the wrist state.
+4. Press 'q' to quit.
+
+Code Structure
+
+- `finger_count.py`: The main script.
+  - Uses MediaPipe for hand landmark detection.
+  - Custom logic for finger counting (compares y-coordinates of tips and joints).
+  - Wrist state via normalized average distance from wrist to finger tips.
+  - Supports up to 2 hands with left/right classification.
+
+Troubleshooting
+
+- .Webcam not opening: Change `cv2.VideoCapture(0)` to `cv2.VideoCapture(1)` if you have multiple cameras.
+- .Laggy performance.: Add `frame = cv2.resize(frame, (640, 480))` after flipping the frame to reduce resolution.
+- .Inaccurate detection.: Adjust the threshold (0.7) in the code for wrist state. Ensure good lighting and hand orientation.
+- .Dependencies issues.: If on Windows with Anaconda, deactivate the base env (`conda deactivate`) before activating venv.
+
+-- Limitations
+
+- Assumes palms facing the camera; side views may not work well.
+- Thumb detection is heuristic-based and may vary by hand orientation.
+- No support for more than 2 hands or advanced gestures yet.
+
+-- Future Improvements
+
+- Add support for more gestures (e.g., rock-paper-scissors).
+- Improve accuracy with machine learning models.
+- Export video recordings or add UI controls.
+
+-# License
+This project is open-source under the MIT License.
+
+---
+
+```
+
+```
